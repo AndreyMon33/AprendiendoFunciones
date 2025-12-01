@@ -1,8 +1,69 @@
 package org.example;
 
+import java.util.Scanner;
+
 public class Main {
     public static void main(String[] args) {
-        System.out.println("Hello world!");
+
+        Scanner leer = new Scanner(System.in);
+
+        System.out.print("Ingrese nombre: ");
+        String nombre = leer.nextLine();
+        System.out.print("Ingrese apellido: ");
+        String apellido = leer.nextLine();
+        System.out.print("Ingrese una contraseña para verificación: ");
+        String contrasena = leer.nextLine();
+        System.out.print("Ingrese el texto de su preferencia para invertir: ");
+        String texto = leer.nextLine();
+        System.out.print("Digite un numero de preferencia para calcular factorial y si es primo: ");
+        int numero = leer.nextInt();
+        System.out.print("Cuantas filas tendra la Matriz: ");
+        int filas = leer.nextInt();
+        System.out.print("Cuantas columnas tendra la Matriz: ");
+        int columnas = leer.nextInt();
+        System.out.print("Cuantos numeros deseas ingresar para encontrar el segundo mayor?: ");
+        int cantidadNumerosSegundoMayor = leer.nextInt();
+        System.out.print("¿Cuantas notas deseas agregar?: ");
+        int cantidadNotas = leer.nextInt();
+
+        int[][] matriz = new int[filas][columnas];
+        System.out.println("Ingrese los valores de la matriz:");
+        for (int i = 0; i < filas; i++) {
+            for (int j = 0; j < columnas; j++) {
+                System.out.print("Valor en [" + i + "][" + j + "]: ");
+                matriz[i][j] = leer.nextInt();
+            }
+        }
+
+        int[] numeros = new int[cantidadNumerosSegundoMayor];
+        System.out.println("Ingrese los numeros del arreglo: ");
+        for (int i = 0; i < cantidadNumerosSegundoMayor; i++) {
+            System.out.print("Numero " + (i + 1) + ": ");
+            numeros[i] = leer.nextInt();
+        }
+
+        String completo = formatearNombreCompleto(nombre, apellido);
+        String invertido = invertirTexto(texto);
+        boolean limpio = esPalindromo(texto);
+        boolean caracter = validarContrasena(contrasena);
+        boolean divisor = esPrimo(numero);
+        int partes = contarPalabras(texto);
+        int resultado = calcularFactorial(numero);
+        int segundoMayor = obtenerSegundoMayor(numeros);
+        ordenarBurbuja(numeros);
+
+        System.out.println("El nombre arreglado es: " + completo);
+        System.out.println("La contraseña cumple con tener mayuscula, minuscula y digito: " + caracter);
+        System.out.println("El texto sera invertido, el resultado: " + invertido);
+        System.out.println("El texto ingresado tiene " + partes + " partes");
+        System.out.println("El texto ingresado es un palindromo: " + limpio);
+        System.out.println("¿El numero ingresado es primo?: " + divisor);
+        System.out.println("Factorial de tu número es: " + resultado);
+        System.out.println("Matriz ingresada:");
+        imprimirMatriz(matriz);
+        System.out.println("El segundo mayor es: " + segundoMayor);
+
+
     }
 
 
