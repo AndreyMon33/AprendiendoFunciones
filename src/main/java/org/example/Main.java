@@ -15,7 +15,7 @@ public class Main {
         String contrasena = leer.nextLine();
         System.out.print("Ingrese el texto de su preferencia para invertir: ");
         String texto = leer.nextLine();
-        System.out.print("Digite un numero de preferencia para calcular factorial y si es primo: ");
+        System.out.print("Digite un numero de preferencia: ");
         int numero = leer.nextInt();
         System.out.print("Cuantas filas tendra la Matriz: ");
         int filas = leer.nextInt();
@@ -23,6 +23,8 @@ public class Main {
         int columnas = leer.nextInt();
         System.out.print("Cuantos numeros deseas ingresar para encontrar el segundo mayor?: ");
         int cantidadNumerosSegundoMayor = leer.nextInt();
+        System.out.print("Digite un numero de limite: ");
+        int limite = leer.nextInt();
         System.out.print("¿Cuantas notas deseas agregar?: ");
         int cantidadNotas = leer.nextInt();
 
@@ -42,14 +44,23 @@ public class Main {
             numeros[i] = leer.nextInt();
         }
 
+        int[] notas = new int[cantidadNotas];
+        System.out.println("Ingrese las notas obtenidas: ");
+        for (int i = 0; i < cantidadNotas; i++) {
+            System.out.print("Numero " + (i + 1) + ": ");
+            notas[i] = leer.nextInt();
+        }
+
         String completo = formatearNombreCompleto(nombre, apellido);
         String invertido = invertirTexto(texto);
         boolean limpio = esPalindromo(texto);
         boolean caracter = validarContrasena(contrasena);
         boolean divisor = esPrimo(numero);
+        int mayores = limitesNumericos(numeros, limite)
         int partes = contarPalabras(texto);
         int resultado = calcularFactorial(numero);
         int segundoMayor = obtenerSegundoMayor(numeros);
+        int promedio = promedioNotas(notas);
         ordenarBurbuja(numeros);
 
         System.out.println("El nombre arreglado es: " + completo);
@@ -62,6 +73,7 @@ public class Main {
         System.out.println("Matriz ingresada:");
         imprimirMatriz(matriz);
         System.out.println("El segundo mayor es: " + segundoMayor);
+        System.out.println("El promedio de las notas es: " + promedio);
 
 
     }
@@ -220,8 +232,34 @@ public class Main {
     // 1. Crear una función estática que reciba un arreglo de enteros llamado notas
 //    y retorne un int con el promedio de las notas (promedio entero redondeado hacia abajo).
 
+    public static int promedioNotas(int[] notas) {
+        if (notas == null || notas.length == 0) {
+            return 0;
+        }
+        int suma = 0;
+        for (int indice = 0; indice < notas.length; indice++) {
+            suma = suma + notas[indice];
+        }
+        int promedio = suma / notas.length;
+        return promedio;
+    }
+
 // 2. Crear una función estática que reciba un arreglo de enteros llamado numeros
 //    y un int limite, y retorne cuántos elementos del arreglo son estrictamente mayores que limite.
+
+    public static int limitesNumericos(int[] numeros, int limite) {
+        if (numeros == null || numeros.length == 0) {
+            return 0;
+        }
+
+        int contador = 0;
+        for (int i = 0; i < numeros.length; i++) {
+            if (numeros[i] > limite) {
+                contador++;
+            }
+        }
+        return contador;
+    }
 
 // 3. Crear una función estática que reciba un arreglo de String llamado palabras
 //    y un String palabraBuscada, y retorne true si la palabra existe en el arreglo
