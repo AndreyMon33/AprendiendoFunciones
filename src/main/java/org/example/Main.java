@@ -15,6 +15,10 @@ public class Main {
         String contrasena = leer.nextLine();
         System.out.print("Ingrese el texto de su preferencia para invertir: ");
         String texto = leer.nextLine();
+        System.out.print("Ingrese la palabra que desea buscar: ");
+        String palabraBuscada = leer.nextLine();
+        System.out.print("¿Cuántas palabras desea ingresar?: ");
+        int cantidadPalabras = leer.nextInt();
         System.out.print("Digite un numero de preferencia: ");
         int numero = leer.nextInt();
         System.out.print("Cuantas filas tendra la Matriz: ");
@@ -27,6 +31,14 @@ public class Main {
         int limite = leer.nextInt();
         System.out.print("¿Cuantas notas deseas agregar?: ");
         int cantidadNotas = leer.nextInt();
+
+        String[] palabras = new String[cantidadPalabras];
+
+        System.out.println("Ingrese las palabras:");
+        for (int i = 0; i < cantidadPalabras; i++) {
+            System.out.print("Palabra " + (i + 1) + ": ");
+            palabras[i] = leer.nextLine();
+        }
 
         int[][] matriz = new int[filas][columnas];
         System.out.println("Ingrese los valores de la matriz:");
@@ -53,10 +65,11 @@ public class Main {
 
         String completo = formatearNombreCompleto(nombre, apellido);
         String invertido = invertirTexto(texto);
+        boolean encontrada = existePalabra(palabras, palabraBuscada);
         boolean limpio = esPalindromo(texto);
         boolean caracter = validarContrasena(contrasena);
         boolean divisor = esPrimo(numero);
-        int mayores = limitesNumericos(numeros, limite)
+        int mayores = limitesNumericos(numeros, limite);
         int partes = contarPalabras(texto);
         int resultado = calcularFactorial(numero);
         int segundoMayor = obtenerSegundoMayor(numeros);
@@ -70,10 +83,12 @@ public class Main {
         System.out.println("El texto ingresado es un palindromo: " + limpio);
         System.out.println("¿El numero ingresado es primo?: " + divisor);
         System.out.println("Factorial de tu número es: " + resultado);
+        System.out.println("Hay " + mayores + " elementos mayores de " + limite);
         System.out.println("Matriz ingresada:");
         imprimirMatriz(matriz);
         System.out.println("El segundo mayor es: " + segundoMayor);
         System.out.println("El promedio de las notas es: " + promedio);
+        System.out.println("¿La palabra existe en el arreglo?: " + encontrada);
 
 
     }
@@ -265,9 +280,31 @@ public class Main {
 //    y un String palabraBuscada, y retorne true si la palabra existe en el arreglo
 //    ignorando mayúsculas y minúsculas, de lo contrario retorne false.
 
+    public static boolean existePalabra(String[] palabras, String palabraBuscada) {
+        if (palabras == null || palabraBuscada == null) {
+            return false;
+        }
+
+        String buscadaLimpia = palabraBuscada.toLowerCase();
+
+        for (int i = 0; i < palabras.length; i++) {
+            if (palabras[i] != null) {
+                String palabraActual = palabras[i].toLowerCase();
+                if (palabraActual.equals(buscadaLimpia)) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
+
 // 4. Crear una función estática que reciba dos String: nombres y apellidos,
 //    quite espacios sobrantes y retorne un String con el nombre completo donde
 //    cada palabra inicia en mayúscula y el resto en minúscula.
+
+
 
 // 5. Crear una función estática sin parámetros que imprima en consola un menú de opciones
 //    con al menos tres opciones (por ejemplo: 1. Registrar, 2. Listar, 3. Salir).
